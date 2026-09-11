@@ -1,0 +1,12 @@
+{
+	"name": "HTTP_Fabric_Tutorial",
+	"properties": {
+		"annotations": [],
+		"type": "HttpServer",
+		"typeProperties": {
+			"url": "https://fabrictutorialdata.blob.core.windows.net/sampledata/WideWorldImportersDW/",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
