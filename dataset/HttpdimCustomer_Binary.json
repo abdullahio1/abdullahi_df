@@ -1,0 +1,17 @@
+{
+	"name": "HttpdimCustomer_Binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "HTTP_Fabric_Tutorial",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "tables/dimension_customer.parquet"
+			}
+		}
+	}
+}

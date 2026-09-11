@@ -1,0 +1,18 @@
+{
+	"name": "Adls_DimCustomer_Binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_Abdullahi_Landing",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "Input/fabrictutorial",
+				"fileSystem": "landing"
+			}
+		}
+	}
+}
