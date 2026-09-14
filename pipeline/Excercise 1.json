@@ -20,7 +20,7 @@
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "GET",
-							"additionalHeaders": "Accept",
+							"additionalHeaders": "Accept-Encoding: gzip\n",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
