@@ -67,6 +67,9 @@
 					"secureInput": false
 				},
 				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/abdullahi.ahmedseed@skillio365.onmicrosoft.com/abdullahi_databricks/Week 6/Excercise1"
+				},
 				"linkedServiceName": {
 					"referenceName": "Databricks_Abdullahi",
 					"type": "LinkedServiceReference"
