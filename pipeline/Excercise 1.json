@@ -47,6 +47,30 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "Load_to_Silver",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Copy_train1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Databricks_Abdullahi",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"annotations": []
