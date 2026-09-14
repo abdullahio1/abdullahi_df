@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Copy_train1",
+				"name": "Extract_to_Broze",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
@@ -53,7 +53,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "Copy_train1",
+						"activity": "Extract_to_Broze",
 						"dependencyConditions": [
 							"Succeeded"
 						]
