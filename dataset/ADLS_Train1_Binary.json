@@ -5,13 +5,21 @@
 			"referenceName": "ADLS_Abdullahi_Landing",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"trainNo": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Binary",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "train1.json",
-				"folderPath": "digitraffic/trains",
+				"fileName": {
+					"value": "@concat(dataset().trainNo, '.json')",
+					"type": "Expression"
+				},
+				"folderPath": "trains/loop",
 				"fileSystem": "landing"
 			}
 		}
