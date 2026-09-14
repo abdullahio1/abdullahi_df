@@ -1,0 +1,19 @@
+{
+	"name": "ADLS_Train1_Binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_Abdullahi_Landing",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "train1.json",
+				"folderPath": "digitraffic/trains",
+				"fileSystem": "landing"
+			}
+		}
+	}
+}
