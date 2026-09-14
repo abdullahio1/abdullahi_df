@@ -5,12 +5,20 @@
 			"referenceName": "HTTP_Get_Traffic",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"trainNo": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Binary",
 		"typeProperties": {
 			"location": {
 				"type": "HttpServerLocation",
-				"relativeUrl": "trains/latest/1"
+				"relativeUrl": {
+					"value": "@concat('trains/latest/', dataset().trainNo)",
+					"type": "Expression"
+				}
 			},
 			"compression": {
 				"type": "gzip"
