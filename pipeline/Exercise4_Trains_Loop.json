@@ -89,7 +89,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"variableName": "tempCount",
-								"value": " @add(variables('trainNumber'), 1)"
+								"value": "@int(add(variables('trainNumber'), 1))"
 							}
 						},
 						{
