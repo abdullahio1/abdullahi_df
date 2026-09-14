@@ -1,0 +1,37 @@
+{
+	"name": "Exercise4_Trains_Loop",
+	"properties": {
+		"activities": [
+			{
+				"name": "Until1",
+				"type": "Until",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@greater(variables('trainNumber'), pipeline().parameters.numberofTrains)",
+						"type": "Expression"
+					},
+					"timeout": "0.12:00:00"
+				}
+			}
+		],
+		"parameters": {
+			"numberofTrains": {
+				"type": "int",
+				"defaultValue": 5
+			}
+		},
+		"variables": {
+			"trainNumber": {
+				"type": "Integer",
+				"defaultValue": 1
+			},
+			"tempCount": {
+				"type": "Integer",
+				"defaultValue": 1
+			}
+		},
+		"annotations": []
+	}
+}
