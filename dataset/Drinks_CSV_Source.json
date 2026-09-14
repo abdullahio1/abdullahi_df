@@ -1,0 +1,22 @@
+{
+	"name": "Drinks_CSV_Source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_HTTP_GitHub",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "/fivethirtyeight/data/master/alcohol-consumption/drinks.csv"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"name": "Parquet_Drinks",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_Abdullahi_Landing",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "drinks.parquet",
+				"folderPath": "drinks",
+				"fileSystem": "landing"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
