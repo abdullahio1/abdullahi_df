@@ -1,0 +1,12 @@
+{
+	"name": "HTTP_Get_Traffic",
+	"properties": {
+		"annotations": [],
+		"type": "HttpServer",
+		"typeProperties": {
+			"url": "https://rata.digitraffic.fi/api/v1/",
+			"enableServerCertificateValidation": true,
+			"authenticationType": "Anonymous"
+		}
+	}
+}
