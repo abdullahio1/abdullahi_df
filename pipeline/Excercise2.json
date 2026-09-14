@@ -53,7 +53,7 @@
 				]
 			},
 			{
-				"name": "bronze_flights_abdullahi",
+				"name": "bronze_flights",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
