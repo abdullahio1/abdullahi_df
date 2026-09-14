@@ -1,0 +1,47 @@
+{
+	"name": "DS_PostgreSQL_Tickets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Postgres",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzurePostgreSqlTable",
+		"schema": [
+			{
+				"name": "ticket_no",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "book_ref",
+				"type": "character",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "passenger_id",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "passenger_name",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "outbound",
+				"type": "boolean",
+				"precision": 0,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "bookings",
+			"table": "tickets"
+		}
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"name": "DS_Tickets_Landing",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_Abdullahi_Landing",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "tickets.parquet",
+				"folderPath": "flights/tickets",
+				"fileSystem": "landing"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
