@@ -1,0 +1,24 @@
+{
+	"name": "DS_Postgres_Tables",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Postgres",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"tableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzurePostgreSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "bookings",
+			"table": {
+				"value": "@dataset().tableName\n",
+				"type": "Expression"
+			}
+		}
+	}
+}
