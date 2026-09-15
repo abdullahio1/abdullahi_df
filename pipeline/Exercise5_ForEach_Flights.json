@@ -107,6 +107,33 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "Load_Bronze_Flights",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Loop_Tables",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/abdullahi.ahmedseed@skillio365.onmicrosoft.com/abdullahi_databricks/Week 6/Excercise5"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks_Abdullahi",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"annotations": []
