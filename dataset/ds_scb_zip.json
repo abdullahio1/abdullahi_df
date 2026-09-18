@@ -1,0 +1,20 @@
+{
+	"name": "ds_scb_zip",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_http_scb",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "/Resources/PX/bulk/ssd/sv/TAB4199_sv.zip"
+			},
+			"compression": {
+				"type": "ZipDeflate"
+			}
+		}
+	}
+}
