@@ -38,7 +38,10 @@
 				"inputs": [
 					{
 						"referenceName": "HTTP_Train1_Binary",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"trainNo": "1"
+						}
 					}
 				],
 				"outputs": [
