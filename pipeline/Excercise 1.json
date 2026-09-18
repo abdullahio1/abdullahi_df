@@ -47,7 +47,10 @@
 				"outputs": [
 					{
 						"referenceName": "ADLS_Train1_Binary",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"trainNo": "1"
+						}
 					}
 				]
 			},
