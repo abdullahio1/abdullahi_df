@@ -1,0 +1,167 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "abdullahi-df"
+		},
+		"ADLS_Abdullahi_Landing_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ADLS_Abdullahi_Landing'"
+		},
+		"ADLS_Abdullahi_Landing_drinks_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ADLS_Abdullahi_Landing_drinks'"
+		},
+		"Databricks_Abdullahi_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'Databricks_Abdullahi'"
+		},
+		"LS_Postgres_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Postgres'"
+		},
+		"ls_adls_datalake_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_datalake'"
+		},
+		"ADLS_Abdullahi_Landing_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://abdullihadis.dfs.core.windows.net/"
+		},
+		"ADLS_Abdullahi_Landing_drinks_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://abdullihadis.dfs.core.windows.net/"
+		},
+		"HTTP_Fabric_Tutorial_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://fabrictutorialdata.blob.core.windows.net/sampledata/WideWorldImportersDW/"
+		},
+		"HTTP_Get_Traffic_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://rata.digitraffic.fi/api/v1/"
+		},
+		"LS_HTTP_GitHub_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com"
+		},
+		"LS_Postgres_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "skillio.postgres.database.azure.com"
+		},
+		"LS_Postgres_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "demo"
+		},
+		"LS_Postgres_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "dbadmin"
+		},
+		"ls_http_scb_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://www.statistikdatabasen.scb.se"
+		},
+		"ls_adls_datalake_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://abdullihadis.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "abdullahi-df_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ADLS_Abdullahi_Landing_accountKey": {
+						"value": "[parameters('ADLS_Abdullahi_Landing_accountKey')]"
+					},
+					"ADLS_Abdullahi_Landing_drinks_accountKey": {
+						"value": "[parameters('ADLS_Abdullahi_Landing_drinks_accountKey')]"
+					},
+					"Databricks_Abdullahi_accessToken": {
+						"value": "[parameters('Databricks_Abdullahi_accessToken')]"
+					},
+					"LS_Postgres_password": {
+						"value": "[parameters('LS_Postgres_password')]"
+					},
+					"ls_adls_datalake_accountKey": {
+						"value": "[parameters('ls_adls_datalake_accountKey')]"
+					},
+					"ADLS_Abdullahi_Landing_properties_typeProperties_url": {
+						"value": "[parameters('ADLS_Abdullahi_Landing_properties_typeProperties_url')]"
+					},
+					"ADLS_Abdullahi_Landing_drinks_properties_typeProperties_url": {
+						"value": "[parameters('ADLS_Abdullahi_Landing_drinks_properties_typeProperties_url')]"
+					},
+					"HTTP_Fabric_Tutorial_properties_typeProperties_url": {
+						"value": "[parameters('HTTP_Fabric_Tutorial_properties_typeProperties_url')]"
+					},
+					"HTTP_Get_Traffic_properties_typeProperties_url": {
+						"value": "[parameters('HTTP_Get_Traffic_properties_typeProperties_url')]"
+					},
+					"LS_HTTP_GitHub_properties_typeProperties_url": {
+						"value": "[parameters('LS_HTTP_GitHub_properties_typeProperties_url')]"
+					},
+					"LS_Postgres_properties_typeProperties_server": {
+						"value": "[parameters('LS_Postgres_properties_typeProperties_server')]"
+					},
+					"LS_Postgres_properties_typeProperties_database": {
+						"value": "[parameters('LS_Postgres_properties_typeProperties_database')]"
+					},
+					"LS_Postgres_properties_typeProperties_username": {
+						"value": "[parameters('LS_Postgres_properties_typeProperties_username')]"
+					},
+					"ls_http_scb_properties_typeProperties_url": {
+						"value": "[parameters('ls_http_scb_properties_typeProperties_url')]"
+					},
+					"ls_adls_datalake_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_datalake_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "abdullahi-df_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'abdullahi-df_ArmTemplate_0')]"
+			]
+		}
+	]
+}

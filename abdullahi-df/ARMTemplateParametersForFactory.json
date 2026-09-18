@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "abdullahi-df"
+		},
+		"ADLS_Abdullahi_Landing_accountKey": {
+			"value": ""
+		},
+		"ADLS_Abdullahi_Landing_drinks_accountKey": {
+			"value": ""
+		},
+		"Databricks_Abdullahi_accessToken": {
+			"value": ""
+		},
+		"LS_Postgres_password": {
+			"value": ""
+		},
+		"ls_adls_datalake_accountKey": {
+			"value": ""
+		},
+		"ADLS_Abdullahi_Landing_properties_typeProperties_url": {
+			"value": "https://abdullihadis.dfs.core.windows.net/"
+		},
+		"ADLS_Abdullahi_Landing_drinks_properties_typeProperties_url": {
+			"value": "https://abdullihadis.dfs.core.windows.net/"
+		},
+		"HTTP_Fabric_Tutorial_properties_typeProperties_url": {
+			"value": "https://fabrictutorialdata.blob.core.windows.net/sampledata/WideWorldImportersDW/"
+		},
+		"HTTP_Get_Traffic_properties_typeProperties_url": {
+			"value": "https://rata.digitraffic.fi/api/v1/"
+		},
+		"LS_HTTP_GitHub_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com"
+		},
+		"LS_Postgres_properties_typeProperties_server": {
+			"value": "skillio.postgres.database.azure.com"
+		},
+		"LS_Postgres_properties_typeProperties_database": {
+			"value": "demo"
+		},
+		"LS_Postgres_properties_typeProperties_username": {
+			"value": "dbadmin"
+		},
+		"ls_http_scb_properties_typeProperties_url": {
+			"value": "https://www.statistikdatabasen.scb.se"
+		},
+		"ls_adls_datalake_properties_typeProperties_url": {
+			"value": "https://abdullihadis.dfs.core.windows.net/"
+		}
+	}
+}
