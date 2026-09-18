@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzurePostgreSqlSource",
-						"query": "SELECT aircraft_code, model, range\nFROM bookings.aircrafts;",
+						"query": "SELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_name ILIKE '%aircraft%';",
 						"partitionOption": "None",
 						"queryTimeout": "02:00:00"
 					},
