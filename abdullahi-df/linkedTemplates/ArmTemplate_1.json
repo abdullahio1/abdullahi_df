@@ -35,6 +35,29 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/ds_scb_zip')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_http_scb",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "HttpServerLocation",
+						"relativeUrl": "/Resources/PX/bulk/ssd/sv/TAB4199_sv.zip"
+					},
+					"compression": {
+						"type": "ZipDeflate"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/Excercise 1')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -758,6 +781,60 @@
 								"parameters": {}
 							}
 						]
+					},
+					{
+						"name": "02_Load_Bronze",
+						"type": "DatabricksNotebook",
+						"dependsOn": [
+							{
+								"activity": "Copy_UnzipToRaw",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"notebookPath": "/Users/abdullahi.ahmedseed@skillio365.onmicrosoft.com/Assignment_Week6_Abdullahi/02_load_bronze"
+						},
+						"linkedServiceName": {
+							"referenceName": "ls_databricks_assignment",
+							"type": "LinkedServiceReference"
+						}
+					},
+					{
+						"name": "03_build_silver",
+						"type": "DatabricksNotebook",
+						"dependsOn": [
+							{
+								"activity": "02_Load_Bronze",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"notebookPath": "/Users/abdullahi.ahmedseed@skillio365.onmicrosoft.com/Assignment_Week6_Abdullahi/03_build_silver"
+						},
+						"linkedServiceName": {
+							"referenceName": "ls_databricks_assignment",
+							"type": "LinkedServiceReference"
+						}
 					}
 				],
 				"policy": {
@@ -766,6 +843,7 @@
 				"annotations": []
 			},
 			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_scb_zip')]",
 				"[concat(variables('factoryId'), '/datasets/ds_adls_raw')]"
 			]
 		}
