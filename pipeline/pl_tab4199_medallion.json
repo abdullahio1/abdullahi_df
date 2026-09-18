@@ -77,7 +77,7 @@
 				}
 			},
 			{
-				"name": "Notebook1",
+				"name": "03_build_silver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
